@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM-04-2026-SLD-001 Rev C — Station Live Delivery Unit</title>
+
+<style>
+/* Fonts: system fallbacks for offline use */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#666;display:flex;flex-direction:column;align-items:center;padding:16px;gap:16px;font-family:'Courier New',monospace;}
+
+/* ══ SHEET — white background, National Grid style ══ */
+.sheet{
+  width:420mm;min-height:297mm;
+  background:#ffffff;
+  position:relative;flex-shrink:0;
+}
+.border-outer{position:absolute;top:5mm;left:5mm;right:5mm;bottom:5mm;border:2px solid #000;pointer-events:none;z-index:5;}
+.border-inner{position:absolute;top:8.5mm;left:8.5mm;right:8.5mm;bottom:8.5mm;border:0.8px solid #000;pointer-events:none;z-index:5;}
+
+/* ══ DRAWING AREA ══ */
+.drawing-area{
+  position:absolute;
+  top:9mm;left:9mm;right:9mm;bottom:67mm;
+  overflow:hidden;
+}
+
+/* ══ CENTERED DRAWING TITLE (National Grid style) ══ */
+.center-title{
+  position:absolute;top:0;left:0;right:0;
+  text-align:center;
+  padding:1mm 0 1.5mm;
+  border-bottom:0.8px solid #000;
+}
+.ct-company{font-size:7pt;letter-spacing:2px;color:#333;text-transform:uppercase;font-weight:400;}
+.ct-main{font-size:11pt;font-weight:700;letter-spacing:1px;color:#000;text-transform:uppercase;line-height:1.2;}
+.ct-sub{font-size:6.5pt;letter-spacing:0.5px;color:#333;margin-top:0.5mm;}
+
+/* ══ SMALL REF STRIP ══ */
+.drg-strip{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:0.5mm;}
+.drg-num{font-size:6pt;font-weight:700;color:#000;letter-spacing:0.8px;border:0.5px solid #000;padding:0.3mm 1mm;background:#f5f5f5;}
+.drg-scale{font-size:5pt;color:#555;}
+
+/* ══ SECTION HEADER ══ */
+.sec-head{
+  font-size:5.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+  color:#000;border-bottom:1.5px solid #CC0000;
+  padding-bottom:0.5mm;margin-bottom:1.2mm;
+}
+
+/* ══ LEGEND BOX (National Grid style) ══ */
+.legend-box{
+  position:absolute;top:17mm;right:0;
+  width:136mm;
+  border:0.8px solid #000;
+  background:#ffffff;
+  margin-bottom:1mm;
+}
+.legend-header{
+  background:#e8f5e9;border-bottom:0.8px solid #000;
+  padding:0.6mm 1mm;
+  font-size:6pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#000;
+}
+.legend-row{
+  display:flex;align-items:center;gap:2mm;
+  padding:0.5mm 1mm;border-bottom:0.4px solid #ddd;
+  font-size:5pt;color:#222;
+}
+.legend-row:last-child{border-bottom:none;}
+.leg-swatch{width:9mm;height:5mm;border:0.5px solid #888;flex-shrink:0;}
+.leg-green{background:#7CB87A;}
+.leg-yellow{background:#F0D060;}
+.leg-red{background:#CC0000;}
+.leg-white{background:#ffffff;border:0.8px solid #CC0000;}
+
+/* ══ SLD — bigger, pushed down for center title ══ */
+.sld-wrap{position:absolute;top:17mm;left:2mm;width:260mm;height:148mm;}
+.sld-svg{width:100%;height:100%;display:block;}
+
+/* ══ CABLE SCHEDULE ══ */
+.cable-wrap{position:absolute;top:46mm;right:0;width:136mm;}
+.cs-tbl{width:100%;border-collapse:collapse;font-size:4.6pt;}
+.cs-tbl th{background:#e8f5e9;border:0.5px solid #000;padding:0.6mm 0.7mm;text-align:left;font-size:4.2pt;text-transform:uppercase;letter-spacing:0.4px;font-weight:700;color:#000;}
+.cs-tbl td{border:0.5px solid #aaa;padding:0.5mm 0.7mm;color:#222;line-height:1.4;vertical-align:top;}
+.cs-tbl tr:nth-child(even) td{background:#f9f9f9;}
+
+/* ══ PROTECTION TABLE ══ */
+.prot-wrap{position:absolute;top:168mm;left:2mm;width:260mm;}
+.p-tbl{width:100%;border-collapse:collapse;font-size:4.5pt;}
+.p-tbl th{background:#e8f5e9;border:0.5px solid #000;padding:0.55mm 0.7mm;text-align:left;font-size:4pt;text-transform:uppercase;letter-spacing:0.4px;font-weight:700;color:#000;}
+.p-tbl td{border:0.5px solid #aaa;padding:0.45mm 0.7mm;color:#222;vertical-align:top;}
+.p-tbl tr:nth-child(even) td{background:#f9f9f9;}
+
+/* ══ COMMISSIONING CERT ══ */
+.cert-wrap{position:absolute;top:168mm;right:0;width:136mm;border:0.8px solid #000;background:#ffffff;}
+.cert-header{background:#e8f5e9;border-bottom:0.8px solid #000;padding:0.7mm 1mm;font-size:5pt;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#000;}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:0.8px solid #ccc;}
+.cert-cell{padding:0.6mm 1mm;border-right:0.5px solid #ccc;font-size:4.6pt;color:#333;line-height:1.5;}
+.cert-cell:last-child{border-right:none;}
+.cert-label{font-size:4pt;color:#777;text-transform:uppercase;letter-spacing:0.3px;}
+.cert-val{font-size:5pt;color:#000;font-weight:700;}
+.cert-auth-row{padding:0.7mm 1mm;display:flex;align-items:center;gap:2.5mm;border-bottom:0.8px solid #ccc;font-size:4.6pt;}
+.cert-auth-label{color:#333;flex-shrink:0;}
+.cert-input{border:1px solid #555;background:#fff;font-family:'Courier New',monospace;font-size:7.5pt;font-weight:700;padding:0.4mm 1.2mm;width:16mm;text-align:center;letter-spacing:3px;color:#000;border-radius:0;}
+.cert-input:focus{outline:none;border-color:#CC0000;background:#fff8f8;}
+.cert-status{padding:0.9mm 1mm;font-size:4.6pt;font-weight:700;letter-spacing:0.4px;color:#555;transition:all 0.4s ease;}
+.cert-status.live{color:#006600;background:#e8ffe8;}
+.cert-sig-row{padding:0.7mm 1mm;display:grid;grid-template-columns:1fr 1fr;font-size:4.3pt;color:#777;gap:3mm;}
+
+/* ══ NOTES ══ */
+.notes-wrap{position:absolute;bottom:0;left:2mm;width:260mm;}
+.note-line{font-size:4.8pt;color:#222;line-height:1.7;}
+
+/* ══ BOTTOM BLOCKS ══ */
+.rev-table{position:absolute;bottom:5mm;right:128mm;width:68mm;height:62mm;border-left:2px solid #000;border-top:2px solid #000;background:#ffffff;}
+.rev-header{border-bottom:0.8px solid #000;padding:0.6mm 1.2mm;font-size:5.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:#e8f5e9;color:#000;}
+.rev-cols{display:grid;grid-template-columns:7mm 17mm 30mm 14mm;border-bottom:0.8px solid #888;}
+.rev-col-h{padding:0.4mm 0.8mm;font-size:4.3pt;font-weight:700;color:#000;text-transform:uppercase;border-right:0.5px solid #888;background:#f5f5f5;}
+.rev-col-h:last-child{border-right:none;}
+.rev-row{display:grid;grid-template-columns:7mm 17mm 30mm 14mm;border-bottom:0.5px solid #ddd;}
+.rev-cell{padding:0.6mm 0.8mm;font-size:4.8pt;color:#000;border-right:0.5px solid #ccc;line-height:1.35;}
+.rev-cell:last-child{border-right:none;}
+
+.title-block{position:absolute;bottom:5mm;right:5mm;width:122mm;height:62mm;border-left:2px solid #000;border-top:2px solid #000;background:#ffffff;display:flex;flex-direction:column;}
+.tb-row{border-bottom:0.8px solid #888;display:flex;min-height:7mm;}
+.tb-row:last-child{border-bottom:none;}
+.tb-cell{padding:0.6mm 1.2mm;border-right:0.8px solid #aaa;display:flex;flex-direction:column;justify-content:center;}
+.tb-cell:last-child{border-right:none;}
+.tb-l{font-size:4.2pt;color:#666;text-transform:uppercase;letter-spacing:0.3px;}
+.tb-v{font-size:6.5pt;color:#000;font-weight:700;line-height:1.3;}
+.tb-v.rev{color:#CC0000;font-size:9pt;}
+
+/* ══ TICKET MODAL ══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,6,0.97);z-index:1000;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal-header{text-align:center;margin-bottom:20px;padding-top:10px;}
+.modal-eyebrow{font-family:'Courier New',monospace;font-size:8pt;letter-spacing:5px;color:rgba(200,150,255,0.6);text-transform:uppercase;margin-bottom:6px;}
+.modal-title{font-family:Impact,'Arial Narrow',sans-serif;font-size:18pt;letter-spacing:6px;color:#fff;text-shadow:0 0 20px rgba(180,0,255,0.5);}
+.modal-sub{font-family:'Courier New',monospace;font-size:7pt;letter-spacing:3px;color:rgba(180,100,255,0.5);margin-top:4px;}
+.modal-ref{font-family:'Courier New',monospace;font-size:6pt;letter-spacing:2px;color:rgba(150,100,200,0.4);margin-top:3px;}
+.tickets-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;}
+.ticket-card{width:320px;background:linear-gradient(145deg,#0a0018 0%,#0d0023 40%,#110028 100%);border:1px solid rgba(140,0,220,0.4);border-radius:4px;overflow:hidden;box-shadow:0 0 30px rgba(100,0,200,0.3),0 0 60px rgba(100,0,200,0.1);}
+.tc-header{background:linear-gradient(135deg,#1a0040,#2a0060);padding:12px 14px 10px;text-align:center;border-bottom:1px solid rgba(150,0,255,0.3);}
+.tc-presenter{font-family:'Courier New',monospace;font-size:6pt;letter-spacing:3px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:5px;}
+.tc-event{font-family:Impact,'Arial Narrow',sans-serif;font-size:22pt;letter-spacing:4px;color:#c060ff;text-shadow:0 0 14px rgba(180,0,255,0.8),0 0 30px rgba(180,0,255,0.3);line-height:1;}
+.tc-city{font-family:'Courier New',monospace;font-size:6.5pt;letter-spacing:5px;color:rgba(255,255,255,0.5);margin-top:5px;}
+.tc-body{padding:10px 14px;display:flex;gap:10px;}
+.tc-details{flex:1;}
+.tc-label{font-size:5pt;color:rgba(200,150,255,0.5);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;margin-bottom:1px;}
+.tc-value{font-size:8.5pt;color:#fff;font-weight:700;letter-spacing:0.5px;line-height:1.3;}
+.tc-value.accent{color:#c060ff;}
+.tc-seat-badge{display:inline-block;background:rgba(150,0,255,0.2);border:1px solid rgba(150,0,255,0.4);padding:2px 6px;border-radius:2px;font-size:7pt;color:#d090ff;font-weight:700;letter-spacing:1px;margin-top:2px;}
+.tc-warning{font-size:5pt;color:rgba(255,180,80,0.8);margin-top:5px;line-height:1.5;}
+.tc-qr-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:4px;}
+.tc-qr{background:#fff;padding:4px;border-radius:2px;width:80px;height:80px;display:flex;align-items:center;justify-content:center;}
+.tc-qr canvas,.tc-qr img{max-width:72px!important;max-height:72px!important;}
+.tc-qr-ref{font-family:'Courier New',monospace;font-size:5pt;color:rgba(200,150,255,0.6);letter-spacing:1px;text-align:center;}
+.tc-perf{border-top:1px dashed rgba(150,0,255,0.25);margin:0 8px;}
+.tc-footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(150,0,255,0.2);padding:6px 14px;display:flex;justify-content:space-between;align-items:center;}
+.tc-order{font-size:5pt;color:rgba(200,150,255,0.5);letter-spacing:1px;}
+.tc-type-badge{font-size:5pt;color:rgba(200,200,200,0.5);letter-spacing:1.5px;text-transform:uppercase;border:0.5px solid rgba(200,200,200,0.2);padding:1px 4px;}
+.modal-actions{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;justify-content:center;}
+.btn{font-family:'Courier New',monospace;font-size:7pt;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:8px 20px;border:none;border-radius:2px;cursor:pointer;transition:all 0.2s ease;}
+.btn-print{background:linear-gradient(135deg,#4400aa,#6600cc);color:#fff;box-shadow:0 0 14px rgba(100,0,200,0.4);}
+.btn-print:hover{background:linear-gradient(135deg,#5500cc,#7700ee);}
+.btn-close{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.12);}
+.btn-close:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.modal-note{font-family:'Courier New',monospace;font-size:6pt;letter-spacing:1.5px;color:rgba(200,150,255,0.35);text-align:center;max-width:640px;line-height:1.8;padding-bottom:16px;}
+@media print{
+  body{background:white;padding:0;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{size:A3 landscape;margin:0;}
+  body.printing-tickets .sheet{display:none!important;}
+  body.printing-tickets .modal-overlay{position:static!important;background:white!important;padding:20px!important;}
+  body.printing-tickets .modal-actions,.modal-note{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="border-outer"></div>
+  <div class="border-inner"></div>
+
+  <div class="drawing-area">
+
+    <!-- ══ CENTERED TITLE — National Grid style ══ -->
+    <div class="center-title">
+      <div class="ct-company">MM Live Productions Ltd</div>
+      <div class="ct-main">Station MM-04/2026 — Live Delivery Unit</div>
+      <div class="ct-sub">Single Line Diagram &amp; Protection Schedule &nbsp;·&nbsp; Sheet 1 of 1</div>
+    </div>
+
+    <!-- Ref strip -->
+    <div class="drg-strip">
+      <div class="drg-num">MM-04-2026-SLD-001</div>
+      <div class="drg-scale">Scale: NTS</div>
+    </div>
+
+    <!-- ══ LEGEND — top right, National Grid style ══ -->
+    <div class="legend-box">
+      <div class="legend-header">Legend</div>
+      <div class="legend-row"><div class="leg-swatch leg-green"></div><span>Main plant / Primary distribution (buildings)</span></div>
+      <div class="legend-row"><div class="leg-swatch leg-yellow"></div><span>Special circuits / External equipment areas</span></div>
+      <div class="legend-row"><div class="leg-swatch leg-white"></div><span>Protection &amp; switching devices</span></div>
+      <div class="legend-row"><div class="leg-swatch leg-red"></div><span>Proposed equipment &amp; circuit connections</span></div>
+    </div>
+
+    <!-- ══ SLD — National Grid red linework, green/yellow fills ══ -->
+    <div class="sld-wrap">
+      <div class="sec-head">Single Line Diagram — Live Supply Circuit (Station MM-04/2026 / MM Live Productions Ltd)</div>
+      <svg class="sld-svg" viewBox="0 0 780 435" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+            <path d="M0,0 L5,2.5 L0,5 Z" fill="#CC0000"/>
+          </marker>
+          <!-- Faint spotlight washes -->
+          <radialGradient id="spotA" cx="35%" cy="0%" r="60%"><stop offset="0%" stop-color="#ffeecc" stop-opacity="0.18"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="spotB" cx="65%" cy="0%" r="60%"><stop offset="0%" stop-color="#ffeecc" stop-opacity="0.15"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- White background + spotlight hint -->
+        <rect width="780" height="435" fill="#ffffff"/>
+        <rect width="780" height="435" fill="url(#spotA)"/>
+        <rect width="780" height="435" fill="url(#spotB)"/>
+
+        <!-- Grid reference lines (faint) -->
+        <line x1="0" y1="0" x2="780" y2="0" stroke="#e0e0e0" stroke-width="0.5"/>
+        <line x1="0" y1="108" x2="780" y2="108" stroke="#e0e0e0" stroke-width="0.3" stroke-dasharray="3,5"/>
+        <line x1="0" y1="217" x2="780" y2="217" stroke="#e0e0e0" stroke-width="0.3" stroke-dasharray="3,5"/>
+        <line x1="0" y1="326" x2="780" y2="326" stroke="#e0e0e0" stroke-width="0.3" stroke-dasharray="3,5"/>
+
+        <!-- INCOMING 33kV -->
+        <text x="76" y="15" font-family="'Courier New',monospace" font-size="9.5" fill="#000" font-weight="700">INCOMING 33kV GRID SUPPLY</text>
+        <text x="76" y="28" font-family="'Courier New',monospace" font-size="7" fill="#555">DNO Ref: EPN/33/MM04 | Max fault level: 750MVA | POC: Substation HP-WC2H | Client: MM Live Productions Ltd</text>
+
+        <line x1="118" y1="34" x2="118" y2="64" stroke="#CC0000" stroke-width="2"/>
+        <line x1="105" y1="43" x2="131" y2="43" stroke="#CC0000" stroke-width="1"/>
+        <line x1="105" y1="50" x2="131" y2="50" stroke="#CC0000" stroke-width="1"/>
+        <line x1="105" y1="57" x2="131" y2="57" stroke="#CC0000" stroke-width="1"/>
+        <text x="138" y="52" font-family="'Courier New',monospace" font-size="7.5" fill="#555">3φ 33kV 50Hz</text>
+
+        <!-- ISO-1 — white fill, red stroke -->
+        <rect x="101" y="64" width="34" height="18" fill="#ffffff" stroke="#CC0000" stroke-width="1.2"/>
+        <text x="118" y="77" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#000" font-weight="700">ISO-1</text>
+        <line x1="118" y1="82" x2="118" y2="104" stroke="#CC0000" stroke-width="2"/>
+
+        <!-- TX-01 — GREEN fill (main plant building) with $ Easter egg -->
+        <rect x="76" y="104" width="84" height="50" fill="#7CB87A" stroke="#CC0000" stroke-width="1.5" rx="1"/>
+        <text x="118" y="120" text-anchor="middle" font-family="'Courier New',monospace" font-size="8" fill="#000" font-weight="700">TX-01</text>
+        <text x="118" y="131" text-anchor="middle" font-family="'Courier New',monospace" font-size="6.5" fill="#000">33kV / 415V</text>
+        <text x="118" y="141" text-anchor="middle" font-family="'Courier New',monospace" font-size="6.5" fill="#000">800kVA Dyn11 $★</text>
+        <circle cx="118" cy="109" r="6.5" fill="none" stroke="#CC0000" stroke-width="1"/>
+        <circle cx="118" cy="149" r="6.5" fill="none" stroke="#CC0000" stroke-width="1"/>
+        <line x1="118" y1="154" x2="118" y2="174" stroke="#CC0000" stroke-width="2"/>
+
+        <!-- MAIN LV BUSBAR — red fill -->
+        <rect x="32" y="174" width="430" height="10" fill="#CC0000" stroke="#CC0000" stroke-width="1" rx="0.5"/>
+        <text x="247" y="182" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#ffffff" font-weight="700">MAIN LV BUSBAR — 415V TPN</text>
+
+        <!-- CIRCUIT A — green dist box -->
+        <line x1="65" y1="184" x2="65" y2="210" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="49" y="210" width="32" height="14" fill="#ffffff" stroke="#CC0000" stroke-width="0.9" rx="0.5"/>
+        <text x="65" y="221" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000">MCB-A1</text>
+        <line x1="65" y1="224" x2="65" y2="245" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="34" y="245" width="62" height="26" fill="#C4E4B8" stroke="#CC0000" stroke-width="1" rx="1"/>
+        <text x="65" y="257" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#000" font-weight="700">DIST A</text>
+        <text x="65" y="266" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#333">Stage Left</text>
+
+        <!-- CIRCUIT B -->
+        <line x1="158" y1="184" x2="158" y2="210" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="142" y="210" width="32" height="14" fill="#ffffff" stroke="#CC0000" stroke-width="0.9" rx="0.5"/>
+        <text x="158" y="221" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000">MCB-A2</text>
+        <line x1="158" y1="224" x2="158" y2="245" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="127" y="245" width="62" height="26" fill="#C4E4B8" stroke="#CC0000" stroke-width="1" rx="1"/>
+        <text x="158" y="257" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#000" font-weight="700">DIST B</text>
+        <text x="158" y="266" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#333">Stage Right</text>
+
+        <!-- CIRCUIT C -->
+        <line x1="252" y1="184" x2="252" y2="210" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="236" y="210" width="32" height="14" fill="#ffffff" stroke="#CC0000" stroke-width="0.9" rx="0.5"/>
+        <text x="252" y="221" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000">MCB-B1</text>
+        <line x1="252" y1="224" x2="252" y2="245" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="221" y="245" width="62" height="26" fill="#C4E4B8" stroke="#CC0000" stroke-width="1" rx="1"/>
+        <text x="252" y="257" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#000" font-weight="700">DIST C</text>
+        <text x="252" y="266" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#333">FOH Control</text>
+
+        <!-- CIRCUIT D — YELLOW fill (external equipment area / special circuit) with ★ cue -->
+        <line x1="347" y1="184" x2="347" y2="207" stroke="#CC0000" stroke-width="1.4"/>
+        <text x="352" y="199" font-family="'Courier New',monospace" font-size="8" fill="#CC0000">★</text>
+        <rect x="331" y="207" width="32" height="14" fill="#ffffff" stroke="#CC0000" stroke-width="1.1" rx="0.5"/>
+        <text x="347" y="218" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000" font-weight="700">MCB-C1</text>
+        <line x1="347" y1="221" x2="347" y2="241" stroke="#CC0000" stroke-width="1.4"/>
+        <!-- DIST D — yellow like National Grid external equipment areas -->
+        <rect x="312" y="241" width="70" height="32" fill="#F0D060" stroke="#CC0000" stroke-width="1.2" rx="1"/>
+        <text x="347" y="253" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="#000" font-weight="700">DIST D</text>
+        <text x="347" y="262" text-anchor="middle" font-family="'Courier New',monospace" font-size="6.5" fill="#333">MM · LIVE</text>
+        <text x="347" y="270" text-anchor="middle" font-family="'Courier New',monospace" font-size="5.5" fill="#555">Delivery Cct.</text>
+
+        <!-- Callout from DIST D -->
+        <line x1="382" y1="258" x2="416" y2="268" stroke="#CC0000" stroke-width="0.7" stroke-dasharray="2.5,2"/>
+        <text x="418" y="266" font-family="'Courier New',monospace" font-size="5.8" fill="#555">See cable sched.</text>
+        <text x="418" y="275" font-family="'Courier New',monospace" font-size="5.8" fill="#555">D-01 — D-05</text>
+
+        <!-- GEN-01 — green fill -->
+        <line x1="470" y1="174" x2="470" y2="155" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="439" y="119" width="62" height="36" fill="#7CB87A" stroke="#CC0000" stroke-width="1.1" rx="1"/>
+        <text x="470" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="7.5" fill="#000" font-weight="700">GEN-01</text>
+        <text x="470" y="142" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000">250kVA Standby</text>
+        <text x="470" y="150" text-anchor="middle" font-family="'Courier New',monospace" font-size="5.5" fill="#333">ATS — 0.5s Xfer</text>
+        <rect x="454" y="155" width="32" height="13" fill="#ffffff" stroke="#CC0000" stroke-width="0.9" rx="0.5"/>
+        <text x="470" y="165" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#000">ATS-01</text>
+        <line x1="470" y1="168" x2="470" y2="174" stroke="#CC0000" stroke-width="1.4"/>
+
+        <!-- Busbar extension right -->
+        <rect x="462" y="174" width="270" height="10" fill="#CC0000" stroke="#CC0000" stroke-width="0.5" rx="0.3"/>
+        <!-- ATS dashed -->
+        <line x1="395" y1="179" x2="462" y2="179" stroke="#CC0000" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- METERING — yellow -->
+        <line x1="550" y1="184" x2="550" y2="208" stroke="#CC0000" stroke-width="1.4"/>
+        <rect x="530" y="208" width="40" height="20" fill="#F0D060" stroke="#CC0000" stroke-width="0.9" rx="0.5"/>
+        <text x="550" y="220" text-anchor="middle" font-family="'Courier New',monospace" font-size="6.5" fill="#000" font-weight="700">METER</text>
+        <text x="550" y="226" text-anchor="middle" font-family="'Courier New',monospace" font-size="5.5" fill="#333">kWh Cl.1</text>
+
+        <!-- EARTHING -->
+        <line x1="640" y1="184" x2="640" y2="208" stroke="#CC0000" stroke-width="1.4"/>
+        <line x1="624" y1="208" x2="656" y2="208" stroke="#CC0000" stroke-width="1.6"/>
+        <line x1="629" y1="215" x2="651" y2="215" stroke="#CC0000" stroke-width="1.3"/>
+        <line x1="634" y1="222" x2="646" y2="222" stroke="#CC0000" stroke-width="1"/>
+        <text x="640" y="234" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#555">E — MEB</text>
+
+        <!-- SPOTLIGHT SYMBOLS — red, National Grid relay style -->
+        <circle cx="680" cy="43" r="14" fill="#ffffff" stroke="#CC0000" stroke-width="1"/>
+        <line x1="680" y1="29" x2="680" y2="57" stroke="#CC0000" stroke-width="0.8"/>
+        <line x1="666" y1="43" x2="694" y2="43" stroke="#CC0000" stroke-width="0.8"/>
+        <text x="680" y="47" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#CC0000" font-weight="700">SL-1</text>
+        <text x="680" y="68" text-anchor="middle" font-family="'Courier New',monospace" font-size="5.5" fill="#888">Relay/Prot.</text>
+
+        <circle cx="730" cy="43" r="14" fill="#ffffff" stroke="#CC0000" stroke-width="1"/>
+        <line x1="730" y1="29" x2="730" y2="57" stroke="#CC0000" stroke-width="0.8"/>
+        <line x1="716" y1="43" x2="744" y2="43" stroke="#CC0000" stroke-width="0.8"/>
+        <text x="730" y="47" text-anchor="middle" font-family="'Courier New',monospace" font-size="6" fill="#CC0000" font-weight="700">SL-2</text>
+        <text x="730" y="68" text-anchor="middle" font-family="'Courier New',monospace" font-size="5.5" fill="#888">Relay/Prot.</text>
+
+        <!-- Spotlight beams — red dashed converging on DIST D -->
+        <line x1="680" y1="57" x2="347" y2="241" stroke="#CC0000" stroke-width="0.6" stroke-dasharray="4,4" opacity="0.4"/>
+        <line x1="730" y1="57" x2="347" y2="241" stroke="#CC0000" stroke-width="0.6" stroke-dasharray="4,4" opacity="0.4"/>
+
+        <!-- STAGE DATUM — red double line -->
+        <line x1="32" y1="330" x2="748" y2="330" stroke="#CC0000" stroke-width="1.8" opacity="0.5"/>
+        <line x1="32" y1="334" x2="748" y2="334" stroke="#CC0000" stroke-width="0.6" opacity="0.3"/>
+        <text x="38" y="344" font-family="'Courier New',monospace" font-size="6" fill="#CC0000" opacity="0.6">▼ GND DATUM REF — SITE LEVEL HP-WC2H ▼</text>
+
+        <!-- Annotation boxes — red borders -->
+        <rect x="32" y="287" width="196" height="13" fill="none" stroke="#CC0000" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="36" y="296.5" font-family="'Courier New',monospace" font-size="5.8" fill="#555">DIST A–C: 63A TP | DIST D (MM Live): 100A TP — cable sched.</text>
+
+        <rect x="234" y="287" width="218" height="13" fill="none" stroke="#CC0000" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="238" y="296.5" font-family="'Courier New',monospace" font-size="5.8" fill="#555">TX-01: 800kVA, Dyn11, Z=4.5%, ONAN, Class A insulation ★</text>
+
+        <rect x="458" y="287" width="218" height="13" fill="none" stroke="#CC0000" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="462" y="296.5" font-family="'Courier New',monospace" font-size="5.8" fill="#555">All ext. equip. min. IP54 ★ per IEC 60529. SWA to DNO spec.</text>
+
+        <!-- Load flow arrow -->
+        <line x1="190" y1="366" x2="340" y2="366" stroke="#CC0000" stroke-width="0.5" stroke-dasharray="2,3" marker-end="url(#arr)"/>
+        <text x="240" y="362" font-family="'Courier New',monospace" font-size="5.8" fill="#999">Normal load flow →</text>
+
+        <!-- Magic Mike / MM Live reference at bottom -->
+        <rect x="32" y="380" width="650" height="13" fill="#fff8e0" stroke="#CC0000" stroke-width="0.5"/>
+        <text x="36" y="390" font-family="'Courier New',monospace" font-size="5.8" fill="#555">MM Live Productions Ltd — Circuit D (Magic Mike Live event load) energisation requires digital auth. Contact commission lead R. Patel. Ref: MM/0307/SLD.</text>
+
+      </svg>
+    </div><!-- /sld-wrap -->
+
+    <!-- ══ CABLE SCHEDULE ══ -->
+    <div class="cable-wrap">
+      <div class="sec-head">Cable Schedule &amp; Load Register</div>
+      <table class="cs-tbl">
+        <thead>
+          <tr>
+            <th style="width:7mm">Ref</th>
+            <th style="width:9mm">From</th>
+            <th style="width:22mm">To / Location</th>
+            <th style="width:11mm">Size/Type</th>
+            <th style="width:7mm">Load</th>
+            <th style="width:80mm">Description / Parameters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A-01</td><td>MCB-A1</td><td>SL Rig SL-01</td><td>16mm² SWA</td><td>48A</td><td>3-phase balanced lighting rig. Rating 63A. ★ Volt drop 1.7% at design current per BS 7671 App.4.</td></tr>
+          <tr><td>A-02</td><td>MCB-A1</td><td>DR-SL Dimmer Rack</td><td>10mm² SWA</td><td>32A</td><td>24-way dimmer rack, common neutral bonded. RCD upstream 100mA type S. ★ Cable to BS EN 60502-1.</td></tr>
+          <tr><td>B-01</td><td>MCB-A2</td><td>SR Rig SR-01</td><td>16mm² SWA</td><td>48A</td><td>As A-01 mirrored. Balanced loading assumed, verified by load survey Jul 2025.</td></tr>
+          <tr><td>B-02</td><td>MCB-A2</td><td>DR-SR Dimmer Rack</td><td>10mm² SWA</td><td>32A</td><td>As A-02 mirrored. ★ LSZH sheath to BS EN 60332-3-24 in void/plenum sections.</td></tr>
+          <tr><td>C-01</td><td>MCB-B1</td><td>FOH Control Pos.</td><td>10mm² SWA</td><td>28A</td><td>Sound/lighting desks. UPS-backed sub-circuit. IP54 containment.</td></tr>
+          <tr><td>C-02</td><td>MCB-B1</td><td>Backstage BG-01</td><td>6mm² LSZH</td><td>20A</td><td>Comms, monitoring, dressing room power. ★ MCB characteristic type C per IEC 60947-2.</td></tr>
+          <tr>
+            <td>D-01</td><td>MCB-C1</td>
+            <td>Site: ★ HIPPODROME, CRANBOURN ST, LONDON WC2H 7JH</td>
+            <td>35mm² SWA</td><td>95A</td>
+            <td>Magic Mike Live event delivery, primary feed. Energisation: ★ 03/07/26 (FRI). Live from: ★ 19:00 BST. Access from: ★ 18:30 BST. Delivery class: ★ STANDARD.</td>
+          </tr>
+          <tr><td>D-02</td><td>MCB-C1</td><td>Aux. panel AX-D</td><td>16mm² SWA</td><td>52A</td><td>Standby feeds, audience management. Auto-reclose disabled. ★ Discrim. verified per EREC S1 Table 4.</td></tr>
+          <tr>
+            <td>D-03</td><td>MCB-C1</td>
+            <td>Auth. operatives: ★ NAVEEN / ★ SHANIE</td>
+            <td>4mm² LSZH</td><td>16A</td>
+            <td>Personnel access terminals. Route: ★ EN-D1-UPPER. Access cond: ★ ID-PHYSICAL-18PLUS. ★ BRPs/eVisas not accepted.</td>
+          </tr>
+          <tr>
+            <td>D-04</td><td>MCB-C1</td>
+            <td>Terminal cluster UL-URS</td>
+            <td>2.5mm² LSZH</td><td>10A</td>
+            <td>Terminal 1 S/N: ★ AJRZ-KMHL — pos: ★ UL-URS-06. Terminal 2 S/N: ★ ANJI-VUNR — pos: ★ UL-URS-05. Auth. proj. ref: ★ 26-TC-KP5G.</td>
+          </tr>
+          <tr><td>D-05</td><td>MCB-C1</td><td>Monitoring AM-D01</td><td>1.5mm² LSZH</td><td>6A</td><td>Temp/occupancy monitoring. Logger DL-MM05. ★ RCD testing per BS 7671 Table 41.1 post-commission.</td></tr>
+          <tr><td>E-01</td><td>GEN-01</td><td>ATS-01 transfer sw.</td><td>25mm² SWA</td><td>—</td><td>Standby generator feed. Neutral solid earthed at gen. terminals. 250kVA HVO diesel.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ PROTECTION TABLE ══ -->
+    <div class="prot-wrap">
+      <div class="sec-head">Protection Settings Schedule</div>
+      <table class="p-tbl">
+        <thead>
+          <tr><th>Device</th><th>Type</th><th>Setting (In)</th><th>Trip (×In)</th><th>Time Delay</th><th>I²t Rating</th><th>Discrimination</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ISO-1</td><td>HV Isolator</td><td>—</td><td>—</td><td>Manual</td><td>—</td><td>—</td><td>Normally Closed</td></tr>
+          <tr><td>TX-01 HV fuse</td><td>HRC 33kV</td><td>16A</td><td>—</td><td>Fuse characteristic</td><td>A²s per EREC S1</td><td>Graded w/ ISO-1</td><td>In service</td></tr>
+          <tr><td>MCB-A1</td><td>MCCB TM</td><td>63A</td><td>10</td><td>0.10s</td><td>35kA @ 415V</td><td>Selective w/ main</td><td>Set, tested</td></tr>
+          <tr><td>MCB-A2</td><td>MCCB TM</td><td>63A</td><td>10</td><td>0.10s</td><td>35kA @ 415V</td><td>Selective w/ main</td><td>Set, tested</td></tr>
+          <tr><td>MCB-B1</td><td>MCCB TM</td><td>63A</td><td>10</td><td>0.10s</td><td>35kA @ 415V</td><td>Selective w/ main</td><td>Set, tested</td></tr>
+          <tr><td>MCB-C1</td><td>MCCB ETU</td><td>100A</td><td>12</td><td>0.05s</td><td>50kA @ 415V</td><td>Priority — MM Live delivery</td><td>Set — awaiting comm.</td></tr>
+          <tr><td>ATS-01</td><td>Auto-Transfer</td><td>—</td><td>—</td><td>0.5s transfer</td><td>—</td><td>—</td><td>Standby armed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ COMMISSIONING CERT ══ -->
+    <div class="cert-wrap">
+      <div class="cert-header">Commissioning Completion Certificate — Circuit D (MM Live)</div>
+      <div class="cert-grid">
+        <div class="cert-cell"><div class="cert-label">Site ref.</div><div class="cert-val">Station MM-04/2026</div></div>
+        <div class="cert-cell"><div class="cert-label">Drawing no.</div><div class="cert-val">MM-04-2026-SLD-001 Rev C</div></div>
+        <div class="cert-cell"><div class="cert-label">Commission engineer</div><div class="cert-val">Naveen</div></div>
+        <div class="cert-cell"><div class="cert-label">Witness / Checked</div><div class="cert-val">B Bagnoli</div></div>
+        <div class="cert-cell"><div class="cert-label">Commission date</div><div class="cert-val">17/04/2025</div></div>
+        <div class="cert-cell"><div class="cert-label">Proj. ref.</div><div class="cert-val">MM/0307/SLD</div></div>
+      </div>
+      <div class="cert-auth-row">
+        <span class="cert-auth-label">Authorisation Ref. No. (4-digit):</span>
+        <input type="text" id="authCode" class="cert-input" maxlength="4" placeholder="____" autocomplete="off" spellcheck="false"/>
+      </div>
+      <div id="certStatus" class="cert-status">◼ CIRCUIT D: ISOLATED — AWAITING AUTHORISATION</div>
+      <div class="cert-sig-row">
+        <span>Commission lead: R. Patel _______________</span>
+        <span>Date: _______________</span>
+      </div>
+    </div>
+
+    <!-- ══ NOTES ══ -->
+    <div class="notes-wrap">
+      <div class="sec-head">General Notes</div>
+      <div class="note-line">1. All works shall comply with BS 7671:2018+A2:2022 (18th Ed.), EREC S1, ENA ETS 09-3 and National Grid ETR 130.</div>
+      <div class="note-line">2. Earthing: TN-S throughout. MEB in substation. All CPC connections tested, torqued and recorded. GEN-01 neutral bonded to MEB.</div>
+      <div class="note-line">3. Full discrimination study complete. Let-through energy values on request. Volt drop &lt;3% all circuits at full load, verified by calculation.</div>
+      <div class="note-line">4. Rev C: Client-specific live delivery parameters identified by ★ within circuit D cable schedule entries (D-01 to D-05) only. All other ★ symbols denote reference to applicable standards/codes/specifications. Convention per CM/MM/0307/Rev.C.</div>
+      <div class="note-line">5. Circuit D (Magic Mike Live event delivery) commissioning subject to digital authorisation. Auth. operatives (D-03) must be on site at energisation time (D-01). Identity verified against auth. proj. ref. (D-04).</div>
+    </div>
+
+  </div><!-- /drawing-area -->
+
+  <!-- REVISION TABLE -->
+  <div class="rev-table">
+    <div class="rev-header">Revision History</div>
+    <div class="rev-cols">
+      <div class="rev-col-h">Rev</div><div class="rev-col-h">Date</div><div class="rev-col-h">Description</div><div class="rev-col-h">Auth.</div>
+    </div>
+    <div class="rev-row">
+      <div class="rev-cell">A</div><div class="rev-cell">14.01.25</div>
+      <div class="rev-cell" style="font-size:4.2pt">Preliminary issue for review. SLD concept only. Cable schedule TBC.</div>
+      <div class="rev-cell">Naveen</div>
+    </div>
+    <div class="rev-row">
+      <div class="rev-cell">B</div><div class="rev-cell">02.03.25</div>
+      <div class="rev-cell" style="font-size:4.2pt">Issued for comment. Cable schedule added. TX rating revised 630→800kVA. Generator standby included.</div>
+      <div class="rev-cell">Naveen/BB</div>
+    </div>
+    <div class="rev-row">
+      <div class="rev-cell" style="font-weight:700;color:#CC0000">C</div>
+      <div class="rev-cell" style="font-weight:700">17.04.25</div>
+      <div class="rev-cell" style="font-size:4.2pt;font-weight:700">IFC. Circuit D commissioned for MM Live (Magic Mike Live). Delivery parameters indicated by ★ in cable sched. D-01–D-05 only. All other ★ = standards/code refs. See note 4.</div>
+      <div class="rev-cell" style="font-weight:700">Naveen</div>
+    </div>
+    <div class="rev-row" style="height:9mm"><div class="rev-cell"></div><div class="rev-cell"></div><div class="rev-cell"></div><div class="rev-cell"></div></div>
+    <div class="rev-row" style="height:9mm"><div class="rev-cell"></div><div class="rev-cell"></div><div class="rev-cell"></div><div class="rev-cell"></div></div>
+  </div>
+
+  <!-- TITLE BLOCK -->
+  <div class="title-block">
+    <div class="tb-row" style="min-height:12mm">
+      <div class="tb-cell" style="flex:1">
+        <div class="tb-l">Project</div>
+        <div class="tb-v" style="font-size:9.5pt;line-height:1.2">STATION MM-04/2026</div>
+        <div class="tb-v" style="font-size:7pt;color:#CC0000">LIVE DELIVERY UNIT</div>
+      </div>
+    </div>
+    <div class="tb-row">
+      <div class="tb-cell" style="flex:1">
+        <div class="tb-l">Client</div>
+        <div class="tb-v" style="font-size:6pt">MM Live Productions Ltd</div>
+      </div>
+    </div>
+    <div class="tb-row">
+      <div class="tb-cell" style="flex:1">
+        <div class="tb-l">Drawing Title</div>
+        <div class="tb-v" style="font-size:6pt">Single Line Diagram &amp; Protection Schedule</div>
+      </div>
+    </div>
+    <div class="tb-row">
+      <div class="tb-cell" style="flex:2"><div class="tb-l">Drawing No.</div><div class="tb-v">MM-04-2026-SLD-001</div></div>
+      <div class="tb-cell" style="flex:1"><div class="tb-l">Rev</div><div class="tb-v rev">C</div></div>
+    </div>
+    <div class="tb-row">
+      <div class="tb-cell" style="flex:1"><div class="tb-l">Engineer</div><div class="tb-v" style="font-size:6.5pt">Naveen</div></div>
+      <div class="tb-cell" style="flex:1"><div class="tb-l">Checked</div><div class="tb-v" style="font-size:6.5pt">B Bagnoli</div></div>
+    </div>
+    <div class="tb-row">
+      <div class="tb-cell" style="flex:1"><div class="tb-l">Date</div><div class="tb-v" style="font-size:6.5pt">17/04/2025</div></div>
+      <div class="tb-cell" style="flex:1"><div class="tb-l">Scale / Sheet</div><div class="tb-v" style="font-size:6.5pt">NTS &nbsp; 1 of 1</div></div>
+    </div>
+  </div>
+
+</div><!-- /sheet -->
+
+<!-- TICKET MODAL -->
+<div id="ticketModal" class="modal-overlay">
+  <div class="modal-header">
+    <div class="modal-eyebrow">★ Live Delivery Authorised — Station MM-04/2026 ★</div>
+    <div class="modal-title">MAGIC MIKE LIVE</div>
+    <div class="modal-sub">Circuit D Energised &nbsp;·&nbsp; MM Live Productions Ltd &nbsp;·&nbsp; Two Operative Terminals Active</div>
+    <div class="modal-ref">MM-04-2026-SLD-001 Rev C &nbsp;·&nbsp; Authorisation accepted &nbsp;·&nbsp; Proj. ref: MM/0307/SLD</div>
+  </div>
+  <div class="tickets-row">
+    <div class="ticket-card">
+      <div class="tc-header">
+        <div class="tc-presenter">Channing Tatum Presents</div>
+        <div class="tc-event">MAGIC MIKE LIVE</div>
+        <div class="tc-city">LONDON</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-details">
+          <div class="tc-label">Authorised Operative</div>
+          <div class="tc-value accent">NAVEEN</div>
+          <div class="tc-label">Date &amp; Time</div>
+          <div class="tc-value">Friday 3 July 2026</div>
+          <div class="tc-value" style="font-size:7.5pt;color:#d090ff">7:00 PM &nbsp;·&nbsp; Doors 6:30 PM</div>
+          <div class="tc-label">Seat — Upper Level Upper Raised</div>
+          <div class="tc-seat-badge">Seat 6</div>
+          <div class="tc-label">Entry</div>
+          <div class="tc-value" style="font-size:7.5pt">Door 1 Upper</div>
+          <div class="tc-warning">⚠ Physical photo ID required. Driving Licence, Passport or National ID only. No digital copies. BRPs/eVisas not accepted. 18+ only.</div>
+        </div>
+        <div class="tc-qr-col">
+          <div class="tc-qr" id="qr1"></div>
+          <div class="tc-qr-ref">AJRZ-KMHL</div>
+          <div class="tc-qr-ref" style="font-size:4.5pt;color:rgba(200,150,255,0.35)">Standard</div>
+        </div>
+      </div>
+      <div class="tc-perf"></div>
+      <div class="tc-footer"><div class="tc-order">Order: 26-TC-KP5G</div><div class="tc-type-badge">Standard</div></div>
+    </div>
+    <div class="ticket-card">
+      <div class="tc-header">
+        <div class="tc-presenter">Channing Tatum Presents</div>
+        <div class="tc-event">MAGIC MIKE LIVE</div>
+        <div class="tc-city">LONDON</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-details">
+          <div class="tc-label">Authorised Operative</div>
+          <div class="tc-value accent">SHANIE</div>
+          <div class="tc-label">Date &amp; Time</div>
+          <div class="tc-value">Friday 3 July 2026</div>
+          <div class="tc-value" style="font-size:7.5pt;color:#d090ff">7:00 PM &nbsp;·&nbsp; Doors 6:30 PM</div>
+          <div class="tc-label">Seat — Upper Level Upper Raised</div>
+          <div class="tc-seat-badge">Seat 5</div>
+          <div class="tc-label">Entry</div>
+          <div class="tc-value" style="font-size:7.5pt">Door 1 Upper</div>
+          <div class="tc-warning">⚠ Physical photo ID required. Driving Licence, Passport or National ID only. No digital copies. BRPs/eVisas not accepted. 18+ only.</div>
+        </div>
+        <div class="tc-qr-col">
+          <div class="tc-qr" id="qr2"></div>
+          <div class="tc-qr-ref">ANJI-VUNR</div>
+          <div class="tc-qr-ref" style="font-size:4.5pt;color:rgba(200,150,255,0.35)">Standard</div>
+        </div>
+      </div>
+      <div class="tc-perf"></div>
+      <div class="tc-footer"><div class="tc-order">Order: 26-TC-KP5G</div><div class="tc-type-badge">Standard</div></div>
+    </div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn btn-print" onclick="printTickets()">🖨 Print / Save Tickets</button>
+    <button class="btn btn-close" onclick="closeModal()">Close &amp; Return to Drawing</button>
+  </div>
+  <div class="modal-note">
+    Booking reference: 26-TC-KP5G &nbsp;·&nbsp; Ticket holder: Romit Patel<br>
+    Tickets are non-refundable. Flexible exchanges available — notify at least 2 days before show.<br>
+    Venue: The Hippodrome, Cranbourn Street, London WC2H 7JH &nbsp;·&nbsp; Over 18s only<br>
+    <span style="font-size:5.5pt;color:rgba(200,150,255,0.25)">To retrieve original digital ticket files, contact commission lead R. Patel — order ref. 26-TC-KP5G</span>
+  </div>
+</div>
+
+<script>
+var qrGenerated=false;
+document.getElementById('authCode').addEventListener('input',function(){
+  var v=this.value.trim(),s=document.getElementById('certStatus');
+  if(v==='0307'){
+    s.className='cert-status live';
+    s.textContent='★ CIRCUIT D: LIVE — MM LIVE DELIVERY CONFIRMED — AUTHORISATION ACCEPTED';
+    setTimeout(openModal,400);
+  }else if(v.length===4){
+    s.className='cert-status';s.style.color='#880000';
+    s.textContent='✕ AUTHORISATION REJECTED — CHECK REFERENCE AND RETRY';
+  }else{
+    s.className='cert-status';s.style.color='';
+    s.textContent='◼ CIRCUIT D: ISOLATED — AWAITING AUTHORISATION';
+  }
+});
+function openModal(){
+  document.getElementById('ticketModal').classList.add('active');
+  if(!qrGenerated){
+    qrGenerated=true;
+    document.getElementById('qr1').innerHTML='<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQAAAACFI5MzAAAA8ElEQVR4nO2XwQ7DIAxDn6f+/y97hwTGpZNGq0Gk0kqAfLEVbILMyXidAQ/yR+QAxcogy323ntukHgwgZOuz24DbrB4EBiPcdxtwu4qEnJUMbkVE99IiBjcgB6RlcKrxLtxm9WRRFEJaidZzm0E0WkYMDlrPbRJRfuCWb9qF289I+EeWiWIJq3BeN9PkVRqKqNsfyPn3KVVtwG0Scd48ipVL+2fINzkbUm/C7WJ/3ZxE5TwY+uuUIix5B27TiCTi6DlfDWXfCwNiyWTC1a5PjOE2ddn6jP214ryVzusWayHK8U7F2Ou5Xe6vlzB4kG/IG/IKVZQ4ANO2AAAAAElFTkSuQmCC" style="width:72px;height:72px;display:block;"/>';
+    document.getElementById('qr2').innerHTML='<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADIAQAAAACFI5MzAAAA8ElEQVR4nO2WsQ6EMAxD7RP//8vvhqQFBm5oT4RKsNDIy4vS2jG6+D5XwqvcqGyS44RkTK/q2Qb7EZJkyehQ1bON9iP36dCrB7DNKm5Xr4zgzwr4QrmLYFrZpHwykiz2qp5ttJ82FIzpVT3biOI9T61TttazDfaTmUNW7VzPNjofk7+4aoRh17MNK5ZsYxGGAMvmaVeQRCSQ5aXnAxZ58XJDWHw+ILrVmYXfzx444W+7P9SzTe7XVviBtfB8wt+cM3K0ZT+HbUahrdjr5ulJMZlAZQTTymG/pt03vK4fHPzN4dltLa1nm9yviwhe5ZfyBRvIUpFz1hQkAAAAAElFTkSuQmCC" style="width:72px;height:72px;display:block;"/>';
+  }
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('ticketModal').classList.remove('active');document.body.style.overflow='';}
+function printTickets(){document.body.classList.add('printing-tickets');window.print();setTimeout(function(){document.body.classList.remove('printing-tickets');},1000);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
